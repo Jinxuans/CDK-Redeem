@@ -1,0 +1,206 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>__TITLE__</title><style>:root{color-scheme:light dark;
+--bg:#f6f6f4;--bg-glow:rgba(255,255,255,.9);--surface:#fff;--surface-2:#f9f9f8;--surface-3:#f1f1ef;
+--line:#e7e6e3;--line-strong:#d6d5d1;--fg:#0d0d0c;--fg-2:#45443f;--fg-3:#6c6b66;
+--accent:#0d0d0c;--accent-fg:#fff;--accent-hover:#2b2a27;--link:#1d4ed8;
+--ok:#15803d;--ok-bg:#ecfdf3;--err:#b42318;--err-bg:#fef3f2;--danger:#b42318;
+--ring:rgba(13,13,12,.14);--hl:#dc2626;
+--sh-1:0 1px 2px rgba(16,16,12,.05);
+--sh-2:0 1px 2px rgba(16,16,12,.04),0 4px 12px -2px rgba(16,16,12,.05);
+--sh-3:0 1px 2px rgba(16,16,12,.04),0 12px 32px -8px rgba(16,16,12,.10),0 32px 64px -24px rgba(16,16,12,.10);
+--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:22px;
+--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:72px;
+--t-xs:12px;--t-sm:13px;--t-md:15px;--t-lg:17px;--t-xl:22px;--t-2xl:clamp(30px,5vw,44px);--t-num:clamp(26px,3vw,34px);
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+--ease:cubic-bezier(.16,1,.3,1)}
+@media(prefers-color-scheme:dark){:root{
+--bg:#0b0b0c;--bg-glow:rgba(255,255,255,.045);--surface:#141415;--surface-2:#19191b;--surface-3:#202023;
+--line:#26262a;--line-strong:#36363b;--fg:#f3f3f1;--fg-2:#c4c4bf;--fg-3:#8f8f8a;
+--accent:#f3f3f1;--accent-fg:#0b0b0c;--accent-hover:#d9d9d5;--link:#8ab4ff;
+--ok:#4ade80;--ok-bg:rgba(74,222,128,.08);--err:#f97066;--err-bg:rgba(249,112,102,.08);--danger:#f97066;
+--ring:rgba(243,243,241,.2);--hl:#f87171;
+--sh-1:0 1px 2px rgba(0,0,0,.4);--sh-2:0 1px 2px rgba(0,0,0,.4),0 6px 16px -4px rgba(0,0,0,.4);
+--sh-3:0 1px 0 rgba(255,255,255,.04) inset,0 16px 40px -12px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--fg);font:var(--t-md)/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+background:radial-gradient(1100px 520px at 50% -160px,var(--bg-glow),transparent 70%),var(--bg);background-attachment:fixed}
+::selection{background:var(--fg);color:var(--surface)}
+.wrap{max-width:600px;margin:0 auto;padding:clamp(40px,11vh,120px) 20px var(--s-8)}.wrap.wide{max-width:1080px}.wrap.mid{max-width:760px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(22px,4.5vw,40px);box-shadow:var(--sh-3)}
+h1{font-size:var(--t-2xl);line-height:1.12;font-weight:700;letter-spacing:-.028em;margin:0;text-wrap:balance}
+h2{font-size:var(--t-lg);line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0}
+.sub{color:var(--fg-3);font-size:var(--t-lg);line-height:1.55;margin:var(--s-3) 0 0;text-wrap:pretty}
+label{display:block;font-size:var(--t-sm);font-weight:600;color:var(--fg-2);margin:var(--s-5) 0 var(--s-2)}
+form>label:first-child,.field:first-child label{margin-top:0}
+input,select,textarea{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--r-md);font:inherit;font-size:16px;
+background:var(--surface);color:var(--fg);box-shadow:var(--sh-1);transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+select{appearance:none;padding-right:44px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--fg-3) 50%),linear-gradient(135deg,var(--fg-3) 50%,transparent 50%);
+background-position:calc(100% - 22px) 50%,calc(100% - 17px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+textarea{padding:14px 16px;font:var(--t-sm)/1.65 var(--mono);resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--fg-3)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--fg);box-shadow:0 0 0 4px var(--ring)}
+input::placeholder,textarea::placeholder{color:var(--fg-3)}
+input.mono{letter-spacing:.02em}
+button{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:52px;padding:0 24px;border:1px solid var(--accent);border-radius:var(--r-md);
+background:var(--accent);color:var(--accent-fg);font:inherit;font-weight:600;letter-spacing:.01em;cursor:pointer;margin-top:var(--s-5);
+box-shadow:0 1px 0 rgba(255,255,255,.12) inset,var(--sh-2);transition:background .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease)}
+button:hover{background:var(--accent-hover)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:progress;transform:none}
+button.ghost{background:var(--surface);color:var(--fg);border-color:var(--line-strong);box-shadow:var(--sh-1);min-height:40px;padding:0 16px;margin-top:0;font-size:var(--t-sm)}
+button.ghost:hover{border-color:var(--fg-3);background:var(--surface-2)}
+button.danger{background:var(--surface);color:var(--danger);border-color:var(--line-strong);box-shadow:var(--sh-1)}
+button.danger:hover{border-color:var(--danger);background:var(--err-bg)}
+button.block{width:100%}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
+.status{display:flex;align-items:center;gap:var(--s-2);color:var(--fg-2);font-size:var(--t-sm);margin:var(--s-4) 0 0;min-height:22px}
+.status:empty{margin-top:var(--s-2)}
+.status:not(:empty)::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--fg-3);flex:none}
+.status.busy::before{animation:pulse 1s ease-in-out infinite}
+.status.ok{color:var(--ok)}.status.ok::before{background:var(--ok)}
+.status.err{color:var(--err)}.status.err::before{background:var(--err)}
+@keyframes pulse{50%{opacity:.25}}
+.hint{color:var(--fg-3);font-size:var(--t-sm);margin:var(--s-3) 0 0}
+.row{display:flex;gap:var(--s-2);flex-wrap:wrap}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;max-height:480px;overflow:auto;
+font:var(--t-sm)/1.75 var(--mono);color:var(--fg-2);margin:var(--s-4) 0 0}
+.mono{font-family:var(--mono)}
+.tbl{border:1px solid var(--line);border-radius:var(--r-lg);overflow:auto;margin-top:var(--s-4);max-height:560px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:var(--t-sm);font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;word-break:break-all;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--surface-2)}
+th{position:sticky;top:0;background:var(--surface-2);font-size:var(--t-xs);font-weight:600;color:var(--fg-3);letter-spacing:.04em;white-space:nowrap;word-break:normal}
+td a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+.num{text-align:right;white-space:nowrap}
+@media(max-width:760px){.wrap{padding:36px 16px 48px}.card{border-radius:var(--r-lg)}th,td{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.brand{margin:0 0 var(--s-7);padding:0 4px}
+.mark{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--fg);color:var(--surface);font:700 19px/1 var(--sans);letter-spacing:-.02em;margin-bottom:var(--s-5);box-shadow:var(--sh-2)}
+.info{background:var(--surface-3);border-radius:var(--r-md);padding:14px 18px;font-size:var(--t-sm);color:var(--fg-2);margin-bottom:var(--s-4)}
+.warn{background:#fefbe8;border:1px solid #f6e7a6;border-left:4px solid #f59e0b;border-radius:var(--r-md);padding:18px 20px;font-size:var(--t-sm);line-height:1.7;color:#713f12}
+.warn b{display:block;font-size:var(--t-md);margin-bottom:var(--s-2);color:#5c3209}.warn ol{margin:var(--s-2) 0 var(--s-3);padding-left:20px}.warn li+li{margin-top:4px}
+@media(prefers-color-scheme:dark){.warn{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.25);border-left-color:#f59e0b;color:#f5d28a}.warn b{color:#fde68a}}
+.cols{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:var(--s-7);align-items:start}
+.res{margin-top:var(--s-6);padding-top:var(--s-6);border-top:1px solid var(--line)}.res:empty{display:none}
+.res-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);flex-wrap:wrap}
+.res-head h2{font-size:var(--t-md)}
+pre .hl{color:var(--hl);font-weight:600}
+.acct{border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;margin-top:var(--s-4);background:var(--surface-2)}.acct h2{font-family:var(--mono);font-size:var(--t-sm);word-break:break-all}
+.acct dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-3);margin:var(--s-3) 0 0}.acct dt{font-size:var(--t-xs);color:var(--fg-3)}.acct dd{margin:0;font:var(--t-sm)/1.5 var(--mono);word-break:break-all}
+@media(max-width:560px){.acct dl{grid-template-columns:1fr 1fr}}
+pre.lines{white-space:pre;word-break:normal;max-height:420px}pre.lines a{color:var(--link);text-underline-offset:3px}
+@media(max-width:760px){.cols{grid-template-columns:1fr;gap:var(--s-5)}.brand{margin-bottom:var(--s-6)}.res-head .row{width:100%}.res-head .row button{flex:1 1 calc(50% - 8px)}}
+</style></head><body>
+<div class="wrap" id="wrap"><header class="brand" id="head"></header><main class="card" id="card"></main></div>
+<script>
+const SLUG = __SLUG_JSON__, TITLE = __TITLE_JSON__, SUBTITLE = __SUBTITLE_JSON__,
+      PREFIX = __PREFIX_JSON__, NOTE = __NOTE_JSON__, TEMPLATE = __TEMPLATE_JSON__, TS = __TS_JSON__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hashCode = new URLSearchParams(location.hash.slice(1)).get('code') || '';
+if (hashCode) history.replaceState(null, '', location.pathname + location.search);  // 卡密不留在地址栏
+let items = [];
+const say = (m, k) => { const s = $('status'); s.textContent = m; s.className = 'status' + (k ? ' ' + k : ''); };
+const intro = () => '<div class="mark" aria-hidden="true">' + esc((TITLE.trim()[0] || '·').toUpperCase()) + '</div><h1>' + esc(TITLE) + '</h1>' + (SUBTITLE ? '<p class="sub">' + esc(SUBTITLE) + '</p>' : '');
+const form = (label, extra) => '<form id="f"><label for="code">' + label + '</label>' +
+  '<input id="code" class="mono" placeholder="' + esc(PREFIX) + '-..." autocomplete="off" autocapitalize="off" spellcheck="false">' +
+  (extra || '') + TS +
+  '<button id="btn" class="block" type="submit">兑换 / 再次提取</button></form>' +
+  '<p class="status" id="status" role="status" aria-live="polite"></p><div id="result" class="res"></div>';
+async function copy(text, msg) {
+  try { await navigator.clipboard.writeText(text); say(msg, 'ok'); } catch (e) { say('复制失败，请手动选择复制。', 'err'); }
+}
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type: type || 'text/plain'}));
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  say('已下载 ' + name + '。', 'ok');
+}
+async function redeem(code) {
+  const token = TS && window.turnstile ? turnstile.getResponse() || '' : undefined;  // 未启用时请求体不变
+  let r; try { r = await fetch('/api/redeem', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({slug: SLUG, code, token})}); }
+  catch (e) { throw new Error('网络异常，请检查网络后重试'); }
+  finally { if (TS && window.turnstile) turnstile.reset(); }  // token 一次性
+  const d = await r.json().catch(() => null);
+  if (!d) throw new Error('服务暂时不可用，请稍后重试');
+  if (!r.ok) throw new Error(d.error || '兑换失败，请重试');
+  return d.items || [];
+}
+// 共用兑换骨架：每个模板只提供 html（页面）、label、auto（带码是否自动提取）、show（结果 {msg, html, actions}）
+function paint(t) {
+  const v = t.show();
+  $('result').innerHTML = '<div class="res-head"><h2>提取结果</h2><div class="row">' + v.actions.map((a, i) => '<button type="button" class="ghost" data-i="' + i + '">' + a[0] + '</button>').join('') + '</div></div>' + v.html;
+  $('result').querySelectorAll('[data-i]').forEach(b => b.onclick = v.actions[b.dataset.i][1]);
+  say(v.msg, 'ok');
+}
+function mount(t) {
+  $('head').innerHTML = intro();
+  t.html();
+  const code = $('code'), btn = $('btn');
+  code.value = hashCode;
+  async function go() {
+    const v = code.value.trim();
+    items = []; $('result').innerHTML = '';
+    if (!v) { say('请输入卡密', 'err'); code.focus(); return; }
+    btn.disabled = true; say('正在兑换…', 'busy');
+    try { items = await redeem(v); paint(t); } catch (e) { say(e.message, 'err'); } finally { btn.disabled = false; }
+  }
+  $('f').onsubmit = e => { e.preventDefault(); go(); };
+  if (t.init) t.init(t);
+  let pending = t.auto && !!hashCode;  // 启用 Turnstile 时，等验证通过再自动提取
+  window.onTs = () => { if (pending) { pending = false; go(); } };
+  if (pending && !TS) window.onTs();
+}
+
+/* 通用（一行一条）：默认形态，generic 与 mailbox 共用这一份。带码自动提取；等宽原文、计数、http(s) 链接可点 */
+const LINES = {auto: true,
+  html() { $('wrap').classList.add('mid'); $('card').innerHTML = form('卡密'); },
+  show() {
+    const text = items.join('\n'), link = s => s.split(/(https?:\/\/[^\s]+)/i).map((p, i) =>
+      i % 2 ? '<a href="' + esc(p) + '" target="_blank" rel="noopener noreferrer">' + esc(p) + '</a>' : esc(p)).join('');
+    return {msg: '已提取 ' + items.length + ' 条。', html: (NOTE ? '<p class="hint">' + esc(NOTE) + '</p>' : '') +
+        '<pre class="lines" aria-label="兑换结果">' + items.map(link).join('\n') + '</pre>',
+      actions: [['复制全部', () => copy(text, '已复制 ' + items.length + ' 条。')], ['下载 TXT', () => download(SLUG + '.txt', text)]]};
+  }};
+const RENDER = {
+  generic: LINES,
+  mailbox: LINES,  // 旧值兼容，与 generic 完全相同
+  /* Quick：只预填不自动兑换 + 登录说明 + JSON 高亮 */
+  json: {auto: false,
+    html() {
+      $('wrap').classList.add('wide');
+      $('card').innerHTML = '<div class="cols"><aside><div class="info">输入卡密提取凭证，首次使用将自动激活。</div>' +
+        '<div class="warn"><b>重要提示：兑换后如何登录</b><ol><li>JSON 中 email 是登录账号，urlapi 是验证码地址；</li>' +
+        '<li>去 AWS Quick 官网/客户端输入邮箱，点「忘记密码」；</li><li>用浏览器打开 urlapi 取验证码，填回设置新密码。</li></ol>' +
+        '也可把 JSON 导入反代工具使用。' + esc(NOTE) + '</div></aside><div>' + form('卡密序列号') + '</div></div>';
+    },
+    show() {
+      let acc = null;  // 库存可为一行一个账号 JSON 对象，或一整段 JSON 数组
+      try { const v = JSON.parse(items.join('\n')); if (Array.isArray(v)) acc = v; } catch (e) {}
+      if (!acc) try { acc = items.map(l => JSON.parse(l)); } catch (e) { acc = null; }
+      const text = acc ? JSON.stringify(acc, null, 2) : items.join('\n');
+      return {msg: acc ? '已提取 ' + acc.length + ' 个账号。' : '已提取 ' + items.length + ' 条凭证。',
+        actions: [['复制 JSON', () => copy(text, '已复制 JSON。')], ['下载 JSON', () => download('quick-accounts.json', text, 'application/json')]],
+        html: '<pre aria-label="账号 JSON">' + esc(text).split('\n').map(l => /"(email|urlapi)"/.test(l) ? '<span class="hl">' + l + '</span>' : l).join('\n') + '</pre>'};
+    }},
+  /* Kiro：账号 JSON 卡片（账号 JSON 数组，可直接导入 Kiro 账号管理/反代工具）；只预填不自动提取 */
+  kiro: {auto: false,
+    html() { $('wrap').classList.add('mid'); $('card').innerHTML = '<div class="info">输入卡密提取 Kiro 账号凭证，首次使用将自动激活；再次输入同一卡密可重新查看。</div>' + form('卡密序列号'); },
+    show() {
+      const acc = items.map(l => { try { return JSON.parse(l); } catch (e) { return {raw: l}; } }), all = JSON.stringify(acc, null, 2);
+      const kv = (k, v) => '<div><dt>' + k + '</dt><dd>' + esc(v == null || v === '' ? '—' : v) + '</dd></div>';
+      const use = a => typeof a.creditLimit === 'number' && a.creditLimit > 0 ? (a.creditUsed || 0) + ' / ' + a.creditLimit : '';
+      return {msg: '已提取 ' + acc.length + ' 个账号。', actions: [['复制全部 JSON', () => copy(all, '已复制 ' + acc.length + ' 个账号。')], ['下载 JSON', () => download('kiro-credentials.json', all, 'application/json')]],
+        html: (NOTE ? '<p class="hint">' + esc(NOTE) + '</p>' : '') + acc.map((a, i) => '<section class="acct"><div class="res-head"><h2>' + esc(a.email || '账号 #' + (i + 1)) + '</h2>' +
+          '<button type="button" class="ghost" data-k="' + i + '">复制凭证</button></div><dl>' + kv('订阅', a.subscription) + kv('额度', use(a)) + kv('区域', a.region) + kv('登录方式', a.provider) + '</dl></section>').join('') +
+          '<p class="hint">使用：把 JSON 导入 Kiro 账号管理 / 反代工具；provider=idc 需 clientId/clientSecret，social 仅需 refreshToken。</p>'};
+    },
+    init() { $('result').addEventListener('click', e => { const k = e.target.dataset.k; if (k != null) copy(JSON.stringify([JSON.parse(items[k])], null, 2), '已复制该账号凭证。'); }); }},
+};
+mount(RENDER[TEMPLATE] || LINES);
+</script></body></html>
