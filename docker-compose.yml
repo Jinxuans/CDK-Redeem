@@ -1,0 +1,23 @@
+services:
+  cdk:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"   # 只给本机反代访问；直接对外改成 "8080:8080" 并去掉 TRUST_PROXY
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?请在 .env 中设置 ADMIN_TOKEN（至少 32 位随机值）}
+      BASE_URL: ${BASE_URL:?请在 .env 中设置 BASE_URL，如 https://your-domain.example.com}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      ENC_KEY: ${ENC_KEY:-}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET: ${TURNSTILE_SECRET:-}
+      REDEEM_MIN_DELAY_MS: ${REDEEM_MIN_DELAY_MS:-300}
+      RATE_LIMIT: ${RATE_LIMIT:-30}
+      CHECK_TIMEOUT: ${CHECK_TIMEOUT:-3}
+      PLUGIN_TIMEOUT_MS: ${PLUGIN_TIMEOUT_MS:-15000}
+      AUDIT_KEEP: ${AUDIT_KEEP:-100000}
+      PLUGINS: ${PLUGINS:-}   # 空=按各插件 META.enabled；"a,b"=只启用这些；"-a"=禁用 a
+    volumes:
+      - ./data:/data
+      - ./plugins:/app/plugins:ro   # 挂载会整体覆盖镜像内置插件：目录里需放 kiro.py（chmod +x）及编译好的 Linux 版 example_tier
+      - ./templates:/app/templates:ro
+    restart: unless-stopped
