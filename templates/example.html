@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>body{font-family:sans-serif;background:#fafafa;margin:0}.wrap{max-width:640px;margin:48px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:24px}
+input{width:100%;height:44px;padding:0 12px;border:1px solid #d4d4d4;border-radius:8px;box-sizing:border-box}
+button{width:100%;height:46px;margin-top:14px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer}
+pre{white-space:pre-wrap;word-break:break-all;background:#f9fafb;border:1px solid #e5e5e5;border-radius:10px;padding:12px}</style>
+</head><body><div class="wrap"><div class="card">
+<h1>__TITLE__</h1><p id="sub"></p>
+<input id="code" placeholder="输入卡密">
+<button id="btn">兑换 / 再次提取</button>
+<p id="status"></p><div id="result"></div>
+</div></div><script>
+// 自定义模板可用占位符：__TITLE__（标题文本）、__TITLE_JSON__、__SUBTITLE_JSON__、
+// __PREFIX_JSON__、__NOTE_JSON__、__SLUG_JSON__、__TEMPLATE_JSON__（JSON 字符串）
+const SLUG = __SLUG_JSON__;
+document.getElementById('sub').textContent = __SUBTITLE_JSON__;
+const codeEl = document.getElementById('code');
+const hash = new URLSearchParams(location.hash.slice(1));
+if (hash.get('code')) codeEl.value = hash.get('code');
+async function redeem() {
+  const status = document.getElementById('status');
+  status.textContent = '正在兑换…';
+  const r = await fetch('/api/redeem', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({slug: SLUG, code: codeEl.value.trim()})});
+  const d = await r.json();
+  if (!r.ok) { status.textContent = d.error || '兑换失败'; return; }
+  status.textContent = '已提取 ' + d.items.length + ' 条';
+  document.getElementById('result').innerHTML = '<pre></pre>';
+  document.querySelector('#result pre').textContent = d.items.join('\n');
+}
+document.getElementById('btn').onclick = redeem;
+if (hash.get('code')) redeem();
+</script></body></html>
