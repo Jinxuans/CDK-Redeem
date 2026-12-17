@@ -1,0 +1,28 @@
+# build output
+dist/
+/cdk
+/cdk-linux-*
+*.exe
+plugins/*.bin
+example_tier.bin
+
+# data & secrets
+*.db
+*.db-*
+*.sqlite*
+data/
+.env
+
+# python
+__pycache__/
+*.pyc
+
+# logs
+*.log
+logs/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
